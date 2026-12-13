@@ -100,10 +100,16 @@ Code0 was used as an AI-assisted development tool to plan and implement the Stre
 
 I reviewed the implementation, ran the application locally, checked report persistence, and executed the available automated tests and production build. I used these checks to verify the generated implementation rather than relying only on AI output.
 
+## Application Screenshots
 
-
-
-## Application Screenshot
+### Homepage
 
 ![StreetPaws Connect Homepage](docs/screenshots/homepage.png)
 
+### Volunteer Dashboard
+
+![StreetPaws Connect Volunteer Dashboard](docs/screenshots/volunteer-dashboard.png)
+
+### Report a Dog
+
+![StreetPaws Connect Report a Dog Page](docs/screenshots/report-dog.png)
