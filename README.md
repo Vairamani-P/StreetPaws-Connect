@@ -1,16 +1,71 @@
-# React + Vite
+# StreetPaws Connect
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+StreetPaws Connect is an animal rescue management platform built with React and Vite on the frontend and Node.js, Express, and MongoDB on the backend.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20.19+ or 22.12+
+- npm
+- MongoDB running locally, or a MongoDB Atlas connection string
 
-## React Compiler
+## Local setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env`.
+3. Set `MONGODB_URI` to your local MongoDB URL or Atlas connection string.
+4. Set `VITE_API_BASE_URL=/api/v1` for the frontend (the local Vite proxy is configured by default).
+5. Replace both example JWT secrets with different random values of at least 32 characters.
+6. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASSWORD` to enable registration verification and password reset email.
+7. Start the API with `npm run server`.
+8. In a separate terminal, start the frontend with `npm run dev`.
 
-## Expanding the ESLint configuration
+The Vite development server proxies `/api` requests to `http://localhost:5000`. The API listens on port `5000` by default and exposes `/api/health` and `/api/v1/health`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Available scripts
+
+- `npm run dev` — start the React/Vite development server.
+- `npm run dev:server` — start the API with automatic restarts.
+- `npm run server` — start the API.
+- `npm run build` — create a production frontend build.
+- `npm run lint` — run ESLint.
+- `npm test` — run backend Node.js tests.
+- `npm run test:frontend` — run React component and API-client tests.
+
+## Documentation
+
+- [Architecture and project structure](docs/architecture.md)
+- [Local development and troubleshooting](docs/local-development.md)
+- [API endpoints and authorization](docs/api.md)
+- [MongoDB data models](docs/data-models.md)
+- [Security and environment variables](docs/security.md)
+- [Deployment, backup, and rollback](docs/deployment.md)
+- [Automated testing](docs/testing.md)
+
+## Backend layout
+
+- `server/app.js` — Express middleware and route setup.
+- `server/index.js` — database connection and server lifecycle.
+- `server/config/` — database configuration.
+- `server/routes/` — API routes.
+- `server/middleware/` — request and error middleware.
+- `server/utils/` — shared API utilities.
+
+Never commit `.env` files or real credentials. `.env.example` contains placeholders only.
+
+## Production security and operations
+
+- Set `NODE_ENV=production`, use separate randomly generated JWT access and refresh secrets (at least 32 characters), and configure `CLIENT_URL` with exact HTTPS origins only. Multiple origins may be comma-separated. Wildcards and URL paths are rejected.
+- Use HTTPS at the edge so secure, HTTP-only, SameSite cookies remain protected. The API applies Helmet security headers and a content security policy that permits only the app, configured map tiles, Google Fonts, and Cloudinary images.
+- API requests have a global rate limit; authentication and image uploads have tighter limits. Rate-limit responses use the standard JSON error format.
+- Request logs contain method, path, status, duration, and a request ID. Request bodies, query strings, cookies, authorization headers, and secret values are not logged. Server failures log only safe error metadata.
+- Enable GitHub Dependabot alerts and review the weekly dependency update PRs. Run `npm audit` before deployment and resolve or explicitly assess reported vulnerabilities before releasing.
+- Back up MongoDB before deployments or operational changes. For example, create a compressed archive with `mongodump --uri="<MONGODB_URI>" --archive=streetpaws-backup.archive --gzip`; store it outside the repository with restricted access. Test restores in an isolated database using `mongorestore --uri="<RESTORE_MONGODB_URI>" --archive=streetpaws-backup.archive --gzip --nsFrom="streetpaws.*" --nsTo="streetpaws-restore.*"`.
+- Roll back by redeploying the prior application build. If a release changes database data or indexes incompatibly, restore the verified backup to an isolated database first and follow the deployment provider's recovery procedure; never use destructive restore flags against production without an approved recovery plan.
+
+## Authentication API
+
+Authentication endpoints are under `/api/v1/auth`: register, login, logout, refresh, current user, email verification, and password reset. Account creation requires configured SMTP email delivery, and users must verify their email before signing in. The browser uses HTTP-only access and refresh cookies plus a CSRF token for unsafe cookie-authenticated requests.
+
+## Report images
+
+Report owners and administrators can upload up to five JPEG, PNG, or WebP images per report (5 MB each). Images are checked by file signature, stripped of metadata by re-encoding to WebP, and resized. Configure Cloudinary credentials for production; development without Cloudinary stores files in the git-ignored `uploads/` directory.
