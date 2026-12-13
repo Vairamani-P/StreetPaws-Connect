@@ -15,7 +15,7 @@ StreetPaws Connect is an animal rescue management platform built with React and 
 3. Set `MONGODB_URI` to your local MongoDB URL or Atlas connection string.
 4. Set `VITE_API_BASE_URL=/api/v1` for the frontend (the local Vite proxy is configured by default).
 5. Replace both example JWT secrets with different random values of at least 32 characters.
-6. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASSWORD` to enable registration verification and password reset email.
+6. Configure `RESEND_API_KEY` and `EMAIL_FROM` with your Resend credentials and verified sender address to enable registration verification and password reset emails.
 7. Start the API with `npm run server`.
 8. In a separate terminal, start the frontend with `npm run dev`.
 
@@ -99,5 +99,6 @@ Code0 was used as an AI-assisted development tool to plan and implement the Stre
 ### Independent Verification
 
 I reviewed the implementation, ran the application locally, checked report persistence, and executed the available automated tests and production build. I used these checks to verify the generated implementation rather than relying only on AI output.
+
 
 
