@@ -69,3 +69,35 @@ Authentication endpoints are under `/api/v1/auth`: register, login, logout, refr
 ## Report images
 
 Report owners and administrators can upload up to five JPEG, PNG, or WebP images per report (5 MB each). Images are checked by file signature, stripped of metadata by re-encoding to WebP, and resized. Configure Cloudinary credentials for production; development without Cloudinary stores files in the git-ignored `uploads/` directory.
+
+## Code0 AI Development Experience
+
+Code0 was used as an AI-assisted development tool to plan and implement the StreetPaws Connect MERN application.
+
+### Key Code0 Development Activities
+
+1. **Project Architecture and Foundation**
+   - Code0 helped plan the MERN architecture and project structure.
+   - I reviewed the generated structure and verified that the frontend and backend could run locally.
+
+2. **Backend and Database**
+   - Code0 assisted with MongoDB models, Express APIs, validation, and error handling.
+   - I checked the API implementation and ran backend tests.
+
+3. **Authentication and Role-Based Workflows**
+   - Code0 assisted with authentication, protected routes, and admin and volunteer workflows.
+   - I verified email delivery and reviewed the authentication flow; complete sign-in verification is still pending configuration.
+
+4. **Frontend and Reporting**
+   - Code0 assisted with React pages, incident reporting, report status tracking, and dashboards.
+   - I manually tested report submission and confirmed that submitted reports persisted after refreshing the page.
+
+5. **Testing, Security, and Documentation**
+   - Code0 assisted with automated tests, security improvements, and project documentation.
+   - I independently ran the test suite (36 tests passed), ESLint, and the production build.
+
+### Independent Verification
+
+I reviewed the implementation, ran the application locally, checked report persistence, and executed the available automated tests and production build. I used these checks to verify the generated implementation rather than relying only on AI output.
+
+
