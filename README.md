@@ -102,3 +102,8 @@ I reviewed the implementation, ran the application locally, checked report persi
 
 
 
+
+## Application Screenshot
+
+![StreetPaws Connect Homepage](docs/screenshots/homepage.png)
+
