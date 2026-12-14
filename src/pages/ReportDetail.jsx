@@ -56,7 +56,7 @@ export default function ReportDetail() {
   if (isError) return <ErrorState message={getApiErrorMessage(error)} onRetry={refetch} />;
 
   const { report, history } = data;
-  const isOwner = user && report.reporter === user.id;
+ const isOwner = user && report.reporter?.toString() === user._id;
   const canManageImages = user?.role === 'admin' || isOwner;
   const remainingImageSlots = Math.max(0, 5 - (report.images?.length || 0));
   const coordinates = report.location?.coordinates;

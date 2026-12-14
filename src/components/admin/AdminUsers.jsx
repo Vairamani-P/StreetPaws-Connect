@@ -98,7 +98,7 @@ export default function AdminUsers() {
       {data.items.length ? (
         <div className="admin-user-list">
           {data.items.map((person) => (
-            <UserRow key={person._id} user={person} currentUserId={currentUser.id} />
+            <UserRow key={person._id} user={person} currentUserId={currentUser._id} />
           ))}
         </div>
       ) : (
