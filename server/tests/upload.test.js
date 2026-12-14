@@ -1,12 +1,19 @@
+import sharp from 'sharp';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { detectImageFormat } from '../services/storageService.js';
 import { normalizeImage } from '../controllers/uploadController.js';
 
-const onePixelPng = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADUlEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC',
-  'base64',
-);
+const onePixelPng = await sharp({
+  create: {
+    width: 1,
+    height: 1,
+    channels: 3,
+    background: '#ffffff',
+  },
+})
+  .png()
+  .toBuffer();
 
 test('image content is detected from its signature rather than its filename', () => {
   assert.equal(detectImageFormat(onePixelPng), 'png');
