@@ -100,6 +100,59 @@ Code0 was used as an AI-assisted development tool to plan and implement the Stre
 
 I reviewed the implementation, ran the application locally, checked report persistence, and executed the available automated tests and production build. I used these checks to verify the generated implementation rather than relying only on AI output.
 
+## Additional Development Activities and Code0 Review
+
+### Code0 VS Code Extension Usage
+
+As part of the practical assessment, I installed and used the official Code0 VS Code extension (`frigga.code0`, version 2.3.2) with the StreetPaws Connect repository.
+
+I used Code0 Chat to review the existing MERN project and identify functional, security, testing, and code-quality gaps. I asked it to analyze the implementation, identify potential issues with relevant file paths, distinguish verified findings from recommendations, and avoid modifying files during the initial audit.
+
+### Findings Reviewed and Improvements Made
+
+**1. User Identity Comparison**
+
+- Code0 identified potential mismatches between MongoDB `_id` and frontend `id` comparisons.
+- I inspected the Mongoose serialization logic and verified that the API exposes `_id`.
+- I corrected the admin self-identity comparison in `src/components/admin/AdminUsers.jsx`.
+- I corrected the report ownership comparison in `src/pages/ReportDetail.jsx`.
+
+**2. Production Dependency Security**
+
+- The audit identified security advisories affecting Sharp and Zod.
+- I updated Zod through `npm audit fix` and upgraded Sharp to `0.35.6`.
+- I ran `npm audit --omit=dev` and verified that it reported zero production vulnerabilities.
+
+**3. Image Processing Test Debugging**
+
+- After upgrading Sharp, an existing PNG processing test failed because its original image fixture could not be decoded.
+- I investigated the failure and replaced the fixture with a valid PNG generated using Sharp.
+- I reran the automated tests and confirmed that all tests passed.
+
+### Additional Project Verification
+
+The following checks were independently performed after the improvements:
+
+| Verification | Result |
+|---|---|
+| Backend automated tests | 36 passed |
+| ESLint | Passed |
+| Vite production build | Successful |
+| Production dependency audit | 0 vulnerabilities |
+| Git working tree (before this README update) | Clean |
+| GitHub push of application changes | Successful |
+
+### GitHub Version Control
+
+The reviewed application improvements were committed and pushed to the public GitHub repository.
+
+- Identity comparison fixes: `067e350`
+- Dependency security and image test updates: `af8380f`
+
+### Independent Understanding
+
+I reviewed the relevant source files, examined Code0's findings, made selected corrections, investigated test failures, and executed the verification commands independently. I treated AI-generated findings as suggestions to inspect and validate rather than accepting them without review.
+
 ## Application Screenshots
 
 ### Homepage
