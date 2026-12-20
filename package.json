@@ -27,7 +27,7 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "leaflet": "^1.9.4",
-    "mongoose": "^9.0.1",
+    "mongoose": "^9.13.6",
     "multer": "^2.0.2",
     "nodemailer": "^10.6.6",
     "react": "^19.2.7",
